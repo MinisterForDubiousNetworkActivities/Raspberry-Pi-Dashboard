@@ -87,10 +87,10 @@ if(isset($_REQUEST["p"])){
     }
     if($_REQUEST["a"]=="1"){
       echo "true_";
-      system('sudo /sbin/shutdown -h '.$time);
+      system('sudo /sbin/shutdown -h ' . escapeshellarg($time));
     }else if($_REQUEST["a"]=="2"){
       echo "true_";
-      system("sudo /sbin/shutdown -r ".$time);
+      system("sudo /sbin/shutdown -r " . escapeshellarg($time));
     }else{
       echo "false_";
     }
