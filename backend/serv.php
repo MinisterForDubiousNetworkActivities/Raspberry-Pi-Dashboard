@@ -98,6 +98,10 @@ if(isset($_REQUEST["p"])){
   }
 }
 if(isset($_REQUEST["updateSettings"])){
+  if(!isset($_SESSION["rpidbauth"])){
+    echo "unauthorized";
+    exit();
+  }
   $allowed=array_keys($config->get("thresholds"));
   $allowed2=array_keys($config->get("general"));
   $edit=array('thresholds' => array (), 'general' => array ());
